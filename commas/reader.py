@@ -28,6 +28,6 @@ def split_row(line):
             field += ch
     if quoted:
         raise UnclosedQuoteError("a quote is opened and never closed")
-    if field:
+    if field or fields:
         fields.append(field)
     return fields

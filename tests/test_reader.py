@@ -85,3 +85,16 @@ def test_clean(line, cleaned):
 
 def test_empty_line():
     assert split_row("") == []
+
+
+def test_trailing_comma_gives_empty_last_field():
+    assert split_row("a,b,") == ["a", "b", ""]
+
+
+def test_only_commas():
+    assert split_row(",") == ["", ""]
+    assert split_row(",,") == ["", "", ""]
+
+
+def test_empty_line_still_gives_no_fields():
+    assert split_row("") == []

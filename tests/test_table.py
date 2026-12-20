@@ -154,3 +154,8 @@ def test_table_copies_its_rows():
     table = Table(["a", "b"], rows)
     rows[0][0] = "changed"
     assert table.rows == [["1", "2"]]
+
+
+def test_unclosed_quote_line_number():
+    with pytest.raises(UnclosedQuoteError):
+        read_text('a,b\n1,2\n3,"4\n')

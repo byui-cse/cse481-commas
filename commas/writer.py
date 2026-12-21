@@ -1,14 +1,12 @@
 """Writing rows of comma-separated text."""
 
-from commas.reader import DELIMITER, QUOTE, split_row
+from commas.reader import split_row, QUOTE, DELIMITER
 
 
 def write_text(header, rows):
     """Return a table as a string, one line for each row."""
-    lines = [join_row(header)]
-    for row in rows:
-        lines.append(join_row(row))
-    return "\n".join(lines) + "\n"
+    all_rows = [header] + list(rows)
+    return "\n".join([join_row(r) for r in all_rows]) + "\n"
 
 
 def write_file(path, header, rows):

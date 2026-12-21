@@ -68,10 +68,11 @@ def read_lines(lines):
         line = clean(line)
         if not line:
             continue
+        print("DEBUG", number, repr(line))
         try:
             fields = split_row(line)
         except UnclosedQuoteError as error:
-            raise UnclosedQuoteError(f"line {number}: {error}") from None
+            raise UnclosedQuoteError(f"line {number + 1}: {error}") from None
         if header is None:
             header = fields
         else:
